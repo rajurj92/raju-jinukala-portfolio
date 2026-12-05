@@ -43,6 +43,7 @@ export interface ProjectItem {
   codeFileName: string;
   codeSnippet: string;
   highlights: string[];
+  liveUrl?: string;
 }
 
 export const PROFILE = {
@@ -217,8 +218,9 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     subtitle: 'Modular design tokens & reusable widgets',
     description:
       'Built reusable, theme-aware UI elements for client-facing applications using React-Bootstrap, HTML5, and CSS3, maintaining crisp layout alignment across breakpoints.',
-    imageUrl: '/src/assets/images/ksm_react_portal_ui_1795882611419.jpg',
-    imageAlt: 'Client-facing React UI dashboard portal mockup',
+    imageUrl: '/assets/aistudio/OTS_-_Partner_Client_-_FREE_Report_f2fa5a74.png',
+    imageAlt: 'Client-facing React UI dashboard showing Tax Shield risk gauge and federal liability report',
+    liveUrl: 'https://optimataxrelief.com/',
     tags: ['React.js', 'React-Bootstrap', 'HTML5/CSS3'],
     accent: 'lime',
     codeFileName: 'ClientMetricCard.tsx',
@@ -256,13 +258,14 @@ export const ClientMetricCard: React.FC<MetricCardProps> = ({
   },
   {
     id: 'responsive-framework',
-    kicker: 'Web UI · Bootstrap',
+    kicker: 'CardiacCloud AI Client Portal Web UI · Bootstrap',
     title: 'Responsive Website UI Framework',
     subtitle: 'Mobile-first reflow & cross-browser consistency',
     description:
       'Developed mobile-first website interfaces using HTML5, CSS3, and Bootstrap based on visual mockups, ensuring high device fidelity from desktop monitors to mobile screens.',
-    imageUrl: '/src/assets/images/responsive_bootstrap_framework_ui_1795882611481.jpg',
-    imageAlt: 'Desktop and mobile responsive Bootstrap website UI showcase',
+    imageUrl: '/assets/aistudio/31_8bb1a14a.png',
+    imageAlt: 'CardiacCloudAI cardiac monitoring software web interface on laptop mockup',
+    liveUrl: 'https://cardiaccloud.com/cardiac-monitoring-software/',
     tags: ['HTML5/CSS3', 'Bootstrap', 'Photoshop'],
     accent: 'cyan',
     codeFileName: 'ResponsiveNavbar.tsx',

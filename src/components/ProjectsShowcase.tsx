@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Code2, Copy, Eye, Maximize2, X } from 'lucide-react';
+import { Check, Code2, Copy, ExternalLink, Eye, Maximize2, X } from 'lucide-react';
 import { FEATURED_PROJECTS, ProjectItem } from '../data/portfolioData';
 
 interface ProjectsShowcaseProps {
@@ -130,7 +130,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ onCopy }) =>
                             onError={() =>
                               setImageErrors((prev) => ({ ...prev, [project.id]: true }))
                             }
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                           />
                         ) : (
                           <div className="w-full h-full bg-gradient-to-br from-[#141524] via-[#1b1c2e] to-[#0a0a0f] flex items-center justify-center p-6">
@@ -195,13 +195,26 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ onCopy }) =>
                       </span>
                     ))}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setModalProject(project)}
-                    className="font-mono text-xs font-bold text-[#006b75] dark:text-[#00f0ff] hover:underline cursor-pointer"
-                  >
-                    Case Details →
-                  </button>
+                  <div className="flex items-center gap-3">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#4d5e00] dark:text-[#caf300] hover:underline"
+                      >
+                        <span>Live URL</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setModalProject(project)}
+                      className="font-mono text-xs font-bold text-[#006b75] dark:text-[#00f0ff] hover:underline cursor-pointer"
+                    >
+                      Case Details →
+                    </button>
+                  </div>
                 </div>
               </article>
             );
@@ -234,14 +247,27 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ onCopy }) =>
                   {modalProject.title}
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setModalProject(null)}
-                aria-label="Close modal"
-                className="w-9 h-9 rounded-xl bg-white dark:bg-[#0e0f17] border-2 border-black dark:border-white/20 flex items-center justify-center text-[#0f1026] dark:text-white hover:bg-[#caf300] hover:text-black cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {modalProject.liveUrl && (
+                  <a
+                    href={modalProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#caf300] text-black border-2 border-black font-mono text-xs font-bold hover:brightness-95 transition-all"
+                  >
+                    <span>Live URL</span>
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setModalProject(null)}
+                  aria-label="Close modal"
+                  className="w-9 h-9 rounded-xl bg-white dark:bg-[#0e0f17] border-2 border-black dark:border-white/20 flex items-center justify-center text-[#0f1026] dark:text-white hover:bg-[#caf300] hover:text-black cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             <div className="p-6 overflow-y-auto space-y-5">
@@ -251,7 +277,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({ onCopy }) =>
                     src={modalProject.imageUrl}
                     alt={modalProject.imageAlt}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-white/60 font-mono text-sm">
